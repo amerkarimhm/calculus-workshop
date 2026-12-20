@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توثيق — ورشة المنحدرات — Eng Amer Karim</title>
+<meta name="description" content="معمل تفاضل عملي: عربة على مسار منحني تقيس الميل لحظة بلحظة وترسم المشتقة قدامك، وورشة صندوق كرتون تبحث فيها عن أقصى حجم بالقص والتجربة مش بالحفظ.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development", "JavaScript", "Physics simulations", "Mathematics", "Chemistry", "Engineering calculations", "Educational technology", "3D graphics (three.js)"],
+  "sameAs": ["https://cv-amer.vercel.app/", "https://github.com/amerkarim114-hab", "https://github.com/amerkarimhm", "https://www.youtube.com/@Elfolazy", "https://www.instagram.com/amer_karim181/", "https://www.facebook.com/eng.amer.karim.eg", "https://huggingface.co/AmerKarim114", "https://sites.google.com/view/engamerkarim", "https://amer-karim-projects.pages.dev/", "https://eng-amer-karim.vercel.app/all-projects/"]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Eng Amer Karim</a>
+  <nav>
+    <a href="./">&larr; الموقع</a>
+    <button class="soundbtn" id="snd" title="الصوت" aria-label="الصوت">&#128266;</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="kicker">توثيق</span>
+  <h1>توثيق — ورشة المنحدرات</h1>
+  <p>كل رقم في الورشة مكتوب هنا بمعادلته ورمز كل متغير ووحدته، مع حدود الاستخدام ومثال محلول بالأرقام. الصفحة دي مرجع الحساب نفسه.</p>
+</section>
+
+<section class="block">
+  <h2>الفكرة في سطرين</h2>
+  <div class="card">
+    <p style="margin-top:0">المشتقة عند نقطة هي ميل المماس للمنحنى عند النقطة دي. الورشة بتحوّل الفكرة دي لعربة على مسار: انت بتحرّك العربية، والورشة بتحسب الميل وترسم المماس ومثلث (مسافة ١ × ارتفاع)، وترسم منحنى المشتقة نفسه تحتها. والورشة التانية بتستخدم نفس الفكرة على مسألة حقيقية: أقصى حجم صندوق من ورقة كرتون.</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>١. الرموز والوحدات</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة / المدى</th></tr></thead>
+      <tbody>
+        <tr><td><code>x</code></td><td>موضع العربية على المسار</td><td>وحدة (−٦ … ٦)</td></tr>
+        <tr><td><code>f(x)</code></td><td>ارتفاع المسار عند x</td><td>وحدة</td></tr>
+        <tr><td><code>f′(x)</code></td><td>ميل المسار = المشتقة الأولى</td><td>وحدة/وحدة (بلا وحدة)</td></tr>
+        <tr><td><code>L</code></td><td>طول ورقة الكرتون</td><td>سم (٢٠ – ١٠٠)</td></tr>
+        <tr><td><code>W</code></td><td>عرض ورقة الكرتون</td><td>سم (٢٠ – ١٠٠)</td></tr>
+        <tr><td><code>x</code> (في الصندوق)</td><td>طول ضلع المربع المقصوص من كل ركن</td><td>سم (٠ – نصف أصغر بُعد)</td></tr>
+        <tr><td><code>V(x)</code></td><td>حجم الصندوق</td><td>سم³</td></tr>
+        <tr><td><code>V′(x)</code></td><td>معدل تغيّر الحجم مع القص</td><td>سم³/سم = سم²</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٢. المعادلات خطوة بخطوة</h2>
+  <div class="card">
+    <h3>الخطوة ١ — تعريف المشتقة</h3>
+    <div class="formula">f′(x) = lim(h→0) [ f(x+h) − f(x) ] / h</div>
+    <p>المشتقة هي نهاية ميل الوتر لما المسافة بين النقطتين تقرب من الصفر — يعني ميل المماس. الورشة بتحسبها بقانون مباشر لكل مسار، مش بفروق تقريبية.</p>
+
+    <h3>الخطوة ٢ — المسارات الثلاثة وقوانينها</h3>
+    <div class="formula">تلة:   f(x) = x³/9 − x      →  f′(x) = x²/3 − 1
+قبة:   f(x) = x²/4 − 2      →  f′(x) = x/2
+موجة:  f(x) = 2 sin(x/1.5)  →  f′(x) = (2/1.5) cos(x/1.5)</div>
+    <p>القوانين دي مشتقة بقاعدة القوة وقاعدة السلسلة: مشتقة x³ هي 3x² فـ x³/9 بتدي 3x²/9 = x²/3، ومشتقة sin(kx) هي k·cos(kx).</p>
+
+    <h3>الخطوة ٣ — المماس ومثلث الميل</h3>
+    <div class="formula">y − f(x₀) = f′(x₀) · (x − x₀)
+الميل = الارتفاع / المسافة = f′(x₀) / 1</div>
+    <p>المثلث المرسوم على المماس طول قاعدته ١، وارتفاعه = الميل. ده اللي بيخلّي «الميل» حاجة تشوفها بعينك مش رقم.</p>
+
+    <h3>الخطوة ٤ — حجم الصندوق</h3>
+    <div class="formula">V(x) = (L − 2x)(W − 2x) · x
+     = 4x³ − 2(L+W)x² + LW·x</div>
+    <p>قص مربع x من كل ركن بيقصّر الطول بمقدار 2x والعرض بمقدار 2x، والارتفاع بيبقى x نفسه.</p>
+
+    <h3>الخطوة ٥ — المشتقة والقص الأقصى</h3>
+    <div class="formula">V′(x) = 12x² − 4(L+W)x + LW
+V′(x) = 0  →  x = [ (L+W) ± √(L² − LW + W²) ] / 6</div>
+    <p>معادلة من الدرجة التانية. الجذر اللي جوه المدى (أصغر من نص أصغر بُعد) هو بتاع أقصى حجم؛ الجذر التاني أكبر من المدى. الورشة بتحسب الجذر ده وتحط علامة على المنحنى.</p>
+
+    <h3>الخطوة ٦ — التأكد إنها قمة مش قاع</h3>
+    <div class="formula">V″(x) = 24x − 4(L+W)
+عند x = x_opt  →  V″ سالبة  →  أقصى قيمة</div>
+    <p>المشتقة التانية سالبة معناها المنحنى مقوّس لتحت، فالنقطة قمة (أقصى حجم) مش قاع.</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٣. مثال محلول بالأرقام (متحقق)</h2>
+  <div class="card">
+    <p style="margin-top:0"><b>ورقة 60 × 40 سم.</b></p>
+    <div class="formula">x_opt = [ (60+40) − √(60² − 60·40 + 40²) ] / 6
+      = [ 100 − √(3600 − 2400 + 1600) ] / 6
+      = [ 100 − √2800 ] / 6 = [ 100 − 52.915 ] / 6 = 7.8475 سم
+
+القاعدة: (60 − 15.695) × (40 − 15.695) = 44.305 × 24.305 سم
+الارتفاع: 7.8475 سم
+V = 7.8475 × 44.305 × 24.305 = 8450.45 سم³
+V′(7.8475) = 0  ✔</div>
+    <div class="okbox">لو قصّيت ٦ سم بدل ٧.85: الحجم = 6 × 48 × 28 = 8064 سم³، و V′(6) = 432 — لسه موجب، يعني الحجم كان بيزيد. ده الفرق اللي المشتقة بتقوله قبل ما تجرّب.</div>
+
+    <h3>مثال المسار</h3>
+    <div class="formula">المسار: f(x) = x³/9 − x
+عند x = −2.4 :  f = (−13.824)/9 + 2.4 = 0.864
+              f′ = (5.76)/3 − 1 = 0.92
+الميل موجب → العربية طالعة.
+نقاط الميل = ٠ :  x²/3 − 1 = 0  →  x = ±√3 ≈ ±1.732</div>
+    <p>على المسار ده فيه قمتين/قاعين عند ±1.732 — جرّب زر «روح لنقطة الميل = ٠» وشوف الأرقام.</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٤. حدود الاستخدام</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>المدخل</th><th>المدى</th><th>رسالة الخطأ</th></tr></thead>
+      <tbody>
+        <tr><td>موضع العربية x</td><td>−٦ … ٦</td><td>«موضع العربة لازم يكون بين −٦ و ٦»</td></tr>
+        <tr><td>طول الورقة L</td><td>٢٠ – ١٠٠ سم</td><td>«طول الورقة لازم يكون بين ٢٠ و ١٠٠ سم»</td></tr>
+        <tr><td>عرض الورقة W</td><td>٢٠ – ١٠٠ سم</td><td>«عرض الورقة لازم يكون بين ٢٠ و ١٠٠ سم»</td></tr>
+        <tr><td>القص x</td><td>٠ … نص أصغر بُعد − ٠.٢</td><td>«القص لازم يكون بين ٠ و نص أصغر بُعد للورقة»</td></tr>
+      </tbody>
+    </table>
+    <div class="note">القص اللي بيساوي نص أصغر بُعد بيدي قاعدة بعرض صفر — صندوق بلا حجم. عشان كده الحد الأقصى بيتقفل قبله بشوية، والورشة بتقرّب السلايدر تلقائيًا لو غيّرت أبعاد الورقة وهو خارج المدى.</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٥. المصادر</h2>
+  <div class="card">
+    <ul style="margin:0;padding-inline-start:20px">
+      <li><b>امتحان الوحدة الأولى تفاضل</b> — <span class="mono">امتحان الوحدة الأولى تفاضل.pdf</span> (مجلد الرياضيات على Google Drive): مشتقة الدوال المثلثية، قاعدة خارج القسمة، الاشتقاق الباراميتري.</li>
+      <li><b>شيتات التفاضل</b> — <span class="mono">Calculus-Worksheet-3</span>، <span class="mono">Calculus-Worksheet-5</span> (الأسئلة والحلول) اللي اتبعتت في دفعات ١٨ ديسمبر.</li>
+    </ul>
+    <div class="warnbox"><b>صراحة عن المصدر:</b> الشيتات سكان بخط اليد ومش نص مقروء آليًا. الورشة مبنية على موضوعات وحدة التفاضل (المشتقة كـ ميل، قوانين الاشتقاق، إشارة المشتقة، القيم العظمى والصغرى) وأسلوب أسئلتها، مش على نقل حرفي لسؤال. وكل رقم في الموقع محسوب بقانون مكتوب فوق، والمسارات التلاتة وقوانينها مشتقة بالخطوات.</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٦. إزاي تتأكد إن الموقع شغال</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>المسار «تلة» عند x = −2.4 → f = 0.86 و f′ = 0.92 (طالع).</li>
+      <li>اضغط «روح لنقطة الميل = ٠» → x ≈ −1.75 والميل يبقى صفر.</li>
+      <li>في الصندوق: L = 60، W = 40 → أقصى حجم 8450.45 سم³ عند القص 7.85 سم.</li>
+      <li>جرّب قص ١٩ سم مع عرض ٤٠ → لازم يظهر خطأ إن القص أكبر من نص أصغر بُعد.</li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="block" id="about">
+  <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <img src="amer.jpg" alt="Eng Amer Karim" width="180" style="width:180px;height:auto;border-radius:12px;border:1px solid var(--line);display:block">
+    <div style="flex:1;min-width:220px">
+      <h2 style="margin:0 0 6px;font-size:19px">Eng Amer Karim</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">طالب هندسة — تالتة ثانوي ٢٠٢٧. الموقع ده جزء من مشاريع <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <span>Eng Amer Karim</span>
+  <span class="sp"><a href="./">رجوع للموقع</a></span>
+</div></footer>
+<script>
+/* ---- الصوت: نغمة قصيرة داخل الصفحة (WebAudio) ---- */
+(function(){
+  var on = true, ctx = null;
+  var b = document.getElementById('snd');
+  if(!b) return;
+  b.addEventListener('click', function(){ on = !on; b.style.opacity = on ? 1 : .4; b.title = on ? 'الصوت: مفتوح' : 'الصوت: مقفول'; });
+  window.akBeep = function(freq, dur, type){
+    if(!on) return;
+    try{
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq || 520;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (dur || 0.12));
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + (dur || 0.12) + 0.02);
+    }catch(e){}
+  };
+  window.akSoundOn = function(){ return on; };
+})();
+</script>
+</body>
+</html>

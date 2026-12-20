@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة المنحدرات — Eng Amer Karim</title>
+<meta name="description" content="معمل تفاضل عملي: عربة على مسار منحني تقيس الميل لحظة بلحظة وترسم المشتقة قدامك، وورشة صندوق كرتون تبحث فيها عن أقصى حجم بالقص والتجربة مش بالحفظ.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": ["Web development", "JavaScript", "Physics simulations", "Mathematics", "Chemistry", "Engineering calculations", "Educational technology", "3D graphics (three.js)"],
+  "sameAs": ["https://cv-amer.vercel.app/", "https://github.com/amerkarim114-hab", "https://github.com/amerkarimhm", "https://www.youtube.com/@Elfolazy", "https://www.instagram.com/amer_karim181/", "https://www.facebook.com/eng.amer.karim.eg", "https://huggingface.co/AmerKarim114", "https://sites.google.com/view/engamerkarim", "https://amer-karim-projects.pages.dev/", "https://eng-amer-karim.vercel.app/all-projects/"]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Eng Amer Karim</a>
+  <nav>
+    <a href="docs.html">التوثيق</a>
+    <button class="soundbtn" id="snd" title="الصوت" aria-label="الصوت">&#128266;</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="kicker">التفاضل · تالتة ثانوي — تدريب عملي</span>
+  <h1>ورشة المنحدرات</h1>
+  <p>عربة بتتحرك على مسار منحني، وأنت اللي بتحدد مكانها. الورشة بتحسب الميل عند نقطتها بالظبط، وترسم المماس، وترسم منحنى المشتقة تحتها في نفس اللحظة. وجنبها ورشة كرتون: تقص مربعات من أركان ورقة وتطويها صندوق، وتدوّر على أقصى حجم بإيدك — والقمة بتظهر على الرسم قبل ما تحسبها.</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-st="0" aria-selected="true">١ · مسار ومنحدر</button>
+  <button class="tab" role="tab" data-st="1" aria-selected="false">٢ · صندوق الكرتون</button>
+  <button class="tab" role="tab" data-st="2" aria-selected="false">٣ · التحدي</button>
+</div>
+
+<!-- STATION 1 -->
+<div class="station" data-st="0">
+  <div class="grid">
+    <div class="panel">
+      <div class="ctl">
+        <div class="lbl"><span>شكل المسار</span></div>
+        <div class="seg" id="rail_seg">
+          <button data-rail="cubic" aria-pressed="true">تلة</button>
+          <button data-rail="parab" aria-pressed="false">قبة</button>
+          <button data-rail="sine" aria-pressed="false">موجة</button>
+        </div>
+        <div class="hint" id="rail_fn">f(x) = x³/9 − x</div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>موضع العربة <span class="mono">x</span></span><span class="unit">وحدة</span></div>
+        <div class="row"><input type="range" id="x_rng" min="-6" max="6" step="0.05" value="-2.4"><input type="number" id="x_num" min="-6" max="6" step="0.05" value="-2.4"></div>
+        <div class="hint">حرّك العربية وشوف الميل بيتغيّر إشارة وقيمة في كل نقطة.</div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" id="snap0">روح لنقطة الميل = ٠</button>
+      </div>
+      <div class="err" id="err1"></div>
+    </div>
+    <div class="stage">
+      <canvas id="cv1" width="920" height="560" aria-label="مسار ومنحدر"></canvas>
+      <div class="legend"><span><i style="background:#8a5a2b"></i>المسار</span><span><i style="background:#c9a227"></i>المماس</span><span><i style="background:#1f6b45"></i>منحنى المشتقة</span></div>
+    </div>
+  </div>
+
+  <div class="readouts">
+    <div class="stat"><div class="k">قيمة الدالة <span class="mono">f(x)</span></div><div class="v" id="s_fx">0</div></div>
+    <div class="stat hl"><div class="k">الميل <span class="mono">f′(x)</span></div><div class="v" id="s_df">0</div></div>
+    <div class="stat"><div class="k">زاوية الميل</div><div class="v" id="s_ang">0 <small>°</small></div></div>
+    <div class="stat"><div class="k">إشارة الميل</div><div class="v" id="s_sign">—</div></div>
+  </div>
+
+  <section class="block">
+    <h2>المشتقة يعني إيه في الورشة دي</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>الميل عند نقطة = ميل المماس للمسار عند النقطة دي، مش ميل الوتر بين نقطتين.</li>
+        <li>لما العربية تطلع، الميل موجب. لما تنزل، الميل سالب. على القمة بالظبط، الميل = ٠.</li>
+        <li>الرسم التاني تحت هو منحنى <span class="mono">f′(x)</span> نفسه: كل نقطة فيه هي ميل المسار عند نفس x. لما منحنى المشتقة يقطع الصفر، يبقى المسار عنده قمة أو قاع.</li>
+        <li>المشتقة بتتحسب هنا بقانون مباشر لكل مسار (مكتوب في التوثيق)، ومش بفروق تقريبية.</li>
+      </ol>
+      <div class="formula" id="live_calc">f(x) = x³/9 − x  →  f′(x) = x²/3 − 1</div>
+    </div>
+  </section>
+</div>
+
+<!-- STATION 2 -->
+<div class="station" data-st="1" hidden>
+  <div class="grid">
+    <div class="panel">
+      <div class="ctl">
+        <div class="lbl"><span>طول الورقة <span class="mono">L</span></span><span class="unit">سم</span></div>
+        <div class="row"><input type="range" id="L_rng" min="20" max="100" step="1" value="60"><input type="number" id="L_num" min="20" max="100" step="1" value="60"></div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>عرض الورقة <span class="mono">W</span></span><span class="unit">سم</span></div>
+        <div class="row"><input type="range" id="W_rng" min="20" max="100" step="1" value="40"><input type="number" id="W_num" min="20" max="100" step="1" value="40"></div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>طول ضلع المربع المقصوص <span class="mono">x</span></span><span class="unit">سم</span></div>
+        <div class="row"><input type="range" id="bx_rng" min="0" max="19" step="0.1" value="6"><input type="number" id="bx_num" min="0" max="19" step="0.1" value="6"></div>
+        <div class="hint">بتقص مربع من كل ركن، وتطوي الجوانب لفوق. القص الكبير بيقصّر القاعدة.</div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn accent" id="snapMax">ودّيني على أقصى حجم</button>
+        <button class="btn ghost" id="snapZero">x = ٠ (ورقة مسطحة)</button>
+      </div>
+      <div class="err" id="err2"></div>
+    </div>
+    <div class="stage">
+      <canvas id="cv2" width="920" height="560" aria-label="صندوق الكرتون ومنحنى الحجم"></canvas>
+      <div class="legend"><span><i style="background:#8a5a2b"></i>الحجم V(x)</span><span><i style="background:#1f6b45"></i>المشتقة V′(x)</span><span><i style="background:#c9a227"></i>القمة</span></div>
+    </div>
+  </div>
+
+  <div class="readouts">
+    <div class="stat"><div class="k">أبعاد القاعدة</div><div class="v" id="b_base">—</div></div>
+    <div class="stat"><div class="k">ارتفاع الصندوق</div><div class="v" id="b_h">0 <small>سم</small></div></div>
+    <div class="stat hl"><div class="k">الحجم <span class="mono">V(x)</span></div><div class="v" id="b_vol">0 <small>سم³</small></div></div>
+    <div class="stat"><div class="k">معدل التغير <span class="mono">V′(x)</span></div><div class="v" id="b_dv">0</div></div>
+    <div class="stat"><div class="k">أقصى حجم ممكن</div><div class="v" id="b_max">0 <small>سم³</small></div></div>
+  </div>
+
+  <section class="block">
+    <h2>إزاي بتلاقي أقصى حجم من غير حفظ</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>القص x بيحدد ارتفاع الصندوق، وبيقصّر القاعدة بمقدار 2x من كل اتجاه.</li>
+        <li>الحجم = الطول × العرض × الارتفاع = (L − 2x)(W − 2x)x.</li>
+        <li>المشتقة V′(x) بتقولك الحجم بيزيد ولا بيقل. على القمة V′ = 0 بالظبط.</li>
+        <li>الورشة بتحسب النقطة دي وتحطها علامة على المنحنى، وانت بتقدر توصلها بالسلايدر لوحدك وتشوف الرقم بيطابق.</li>
+      </ol>
+      <div class="formula" id="b_formula">V(x) = x(60 − 2x)(40 − 2x)</div>
+    </div>
+  </section>
+</div>
+
+<!-- STATION 3 -->
+<div class="station" data-st="2" hidden>
+  <div class="grid">
+    <div class="panel">
+      <div class="ctl">
+        <div class="lbl"><span>المهمة</span></div>
+        <div class="hint" id="ch_text" style="font-size:15px;color:#1e1a15">…</div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>القراءات الحالية</span></div>
+        <div class="hint" id="ch_now" style="font-size:15px;color:#1e1a15">…</div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn accent" id="ch_check">تحقّق</button>
+        <button class="btn ghost" id="ch_new">مهمة جديدة</button>
+      </div>
+      <div class="err" id="err3"></div>
+      <div class="okbox" id="ch_ok" style="display:none">المهمة اتحققت.</div>
+    </div>
+    <div class="stage" style="padding:16px">
+      <div id="ch_panel" style="font-size:14px;color:#4a3a26;line-height:1.9"></div>
+    </div>
+  </div>
+  <section class="block">
+    <h2>ليه التحدي أهم من المسألة</h2>
+    <div class="card">
+      <p style="margin-top:0">لأنك بتدوّر على الحالة بنفسك: تحرّك السلايدر، تشوف الميل، تعدّل، لحد ما توصل. الحالة اللي بتوصلها بإيدك بتفضل معاك أكتر من خطوة محلولة على ورق.</p>
+    </div>
+  </section>
+</div>
+
+
+<section class="block" id="about">
+  <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <img src="amer.jpg" alt="Eng Amer Karim" width="180" style="width:180px;height:auto;border-radius:12px;border:1px solid var(--line);display:block">
+    <div style="flex:1;min-width:220px">
+      <h2 style="margin:0 0 6px;font-size:19px">Eng Amer Karim</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">طالب هندسة — تالتة ثانوي ٢٠٢٧. الموقع ده جزء من مشاريع <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <span>Eng Amer Karim</span>
+  <span class="sp"><a href="docs.html">التوثيق الكامل: الرموز والمعادلات والمصادر</a></span>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
